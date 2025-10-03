@@ -1,0 +1,69 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Green Energy • Engage & Educate</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.human.css') }}">
+</head>
+<body>
+  <nav class="nav">
+  <div class="container nav-inner">
+    <div class="brand"><a href="{{ url_for('index') }}">🌿 Green Energy</a></div>
+    <div class="menu">
+     <button class="btn" onclick="location.href='/'">🏠 Home</button>
+      <button class="btn" onclick="location.href='/calculator'">⚡ Calculator</button>
+      <button class="btn" onclick="location.href='/tips'">🌱 Tips</button>
+      <button class="btn" onclick="location.href='/challenges'">🌍 Challenges</button>
+      <button class="btn" onclick="location.href='/leaderboard'">🏆 Leaderboard</button>
+      <button class="btn" onclick="location.href='/dashboard'">📊 Dashboard</button>
+    </div>
+    <div class="auth">
+      {% if g.user %}
+        <span class="badge">Hi, {{ g.user['username'] }}</span>
+        <a class="btn secondary" href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a class="btn" href="{{ url_for('logout') }}">Logout</a>
+      {% else %}
+        <a class="btn secondary" href="{{ url_for('login') }}">Login</a>
+        <a class="btn" href="{{ url_for('register') }}">Sign up</a>
+      {% endif %}
+    </div>
+    </div>
+</nav>
+  <header>
+  <div style="display: flex; align-items: center; justify-content: space-between;">
+    <!-- Logo / Title -->
+    <h1 style="margin: 0;">🌿 Green Energy Engage</h1>
+
+    <!-- Navigation -->
+    <nav>
+     
+     
+    </nav>
+  </div>
+</header>
+
+
+  <div class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for cat, msg in messages %}
+        <div class="notice">{{ msg }}</div>
+      {% endfor %}
+    {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </div>
+
+  <footer class="footer small">
+    Built for sustainability education. Be kind to the planet 💚
+  </footer>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+<script src="{{ url_for('static', filename='js/chartlite.js') }}"></script>
+</body>
+</html>
+<footer>
+  <p>🌳 Together for a Greener Future | © 2025 Green Energy Engage</p>
+</footer>
+

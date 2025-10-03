@@ -1,0 +1,69 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero card">
+  <div>
+    <h1>Green Energy: <span class="shine">Engage & Educate</span></h1>
+    <p>Learn, measure and improve your daily energy habits. Calculate appliance energy use, track your carbon footprint and take on gamified challenges to build a more sustainable community.</p>
+    <div style="margin-top:16px;display:flex;gap:12px">
+      <a class="btn" href="{{ url_for('register') }}">Get Started</a>
+      <a class="btn secondary" href="{{ url_for('calculator') }}">Try Calculator</a>
+    </div>
+    <div class="kpis" style="margin-top:18px">
+     
+    </div>
+    
+  </div>
+ 
+  
+</section>
+<br>
+<br>
+
+<div class="data">
+<h1><span class="shine">Why This Project </span>?</h1>  <p class="info">
+Energy consumption is increasing every day, and many people are unaware of how much electricity their household appliances use or how it impacts their bills and the environment. This project was developed to:
+     <ul class="infolist">
+      <li>Raise Awareness: Help individuals understand and track their daily energy usage in a simple, interactive way.</li>
+      <li>Save Money: By showing how much each appliance contributes to electricity bills, users can make smarter choices to reduce unnecessary costs.</li>
+      <li>Promote Sustainability: Encourage energy-efficient habits that reduce carbon footprint and support a greener planet.</li>
+      <li>Educational Purpose: Serve as a practical learning tool for students, researchers, and households to study real-world energy consumption</li>
+      <li>User Engagement: Through calculators, carbon footprint tracking, and gamified challenges, it motivates people to take action toward energy conservation.</li>
+    </ul>
+
+  </p>
+
+</div>
+<br>
+<br>
+<div class="data">
+<h1><span class="shine">Energy Calculator </span>!</h1>  <p class="info">      <p class="info">🔋 Energy Calculator Description
+
+The Energy Calculator is a simple yet powerful tool that allows you to calculate your household electricity usage and estimate daily costs. By selecting appliances, entering their quantity, and specifying daily usage hours, the calculator automatically computes energy consumption in kilowatt-hours (kWh) and converts it into cost based on the electricity tariff you provide.
+</p>
+<h3 class="shine">⚡ Features:</h3>
+
+<ul class="infolist">
+  <li>Electricity Rate Input: Enter your electricity rate (₹/kWh) to get cost calculations customized for your location.</li>
+  <li>Appliance Selection: Choose from common appliances (e.g., LED bulb, fridge, AC, laptop) with their standard wattage.</li>
+  <li>Custom Quantity & Hours: Add the number of appliances and their daily usage duration.</li>
+  <li>Dynamic Calculation: Instantly see energy consumption (kWh/day) for each appliance.</li>
+  <li>Cost Estimation: The tool computes the total kWh/day and the estimated daily cost in real time.</li>
+  <li>Add/Remove Appliances: Flexibly adjust the list of appliances to match your household setup.</li>
+</ul></p>
+  </div>
+  <br>
+  <div class="data">
+    <h1><span class="shine"> Carbon Footprint Tracker </span>!</h1>
+    <p>
+      The Carbon Footprint Tracker is a tool designed to help individuals measure and monitor their daily environmental impact. By logging electricity usage, travel distance, cooking gas consumption, and water usage, the tracker calculates the estimated carbon dioxide (CO₂) emissions.
+    </p>
+    <h1 class="shine"> key Features</h3>
+      <ul>
+        <li>Daily Logging: Enter electricity (kWh), travel (km), cooking gas (kg), and water (liters).</li>
+        <li>CO₂ Estimation: Automatically calculates approximate carbon emissions based on standard emission factors.</li>
+        <li>Recent Entries: Keeps a record of your past inputs for tracking progress.</li>
+        <li>Educational Purpose: Values are illustrative, helping users understand the connection between lifestyle and carbon footprint.</li>
+      </ul>
+  </div>
+{% endblock %}

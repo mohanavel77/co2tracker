@@ -1,0 +1,84 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Green Energy • Engage & Educate</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+<body>
+  <nav class="nav">
+    <div class="brand"><a class="bl" href="{{ url_for('index') }}" style="font-size: 35px; text-decoration: none; color: var(--text); ">🌿CO2TRACKER</a></div>
+    <div class="menu">
+     <button class="btn" onclick="location.href='/'"> Home</button>
+
+      <button class="btn" onclick="location.href='/calculator'"> Calculator</button>
+      <button class="btn" onclick="location.href='/footprint'"> Footprint</button>
+      
+      
+      
+      
+
+      <button class="btn" onclick="location.href='/tips'"> Tips</button>
+      <button  class="btn" onclick="location.href='/challenges'">Challenges</button>
+      <button class="btn" onclick="location.href='/leaderboard'"> Leaderboard</button>
+      <button class="btn"onclick="location.href='/dashboard'"> Dashboard</button>
+    </div>
+    <div class="auth">
+      {% if g.user %}
+        <span class="badge">Hi, {{ g.user['username'] }}</span>
+        <a class="btn secondary" href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a class="btn" href="{{ url_for('logout') }}">Logout</a>
+      {% else %}
+        <a class="btn secondary" href="{{ url_for('login') }}">Login</a>
+        <a class="btn" href="{{ url_for('register') }}">Sign up</a>
+      {% endif %}
+    </div>
+  </nav>
+  <header>
+  <div style="display: flex; align-items: center; justify-content: space-between;">
+    
+
+    <!-- Navigation -->
+    <nav>
+     
+     
+    </nav>
+  </div>
+</header>
+
+
+  <div class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for cat, msg in messages %}
+        <div class="notice">{{ msg }} </div>
+      {% endfor %}
+    {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </div>
+  
+
+  <footer class="footer small">
+    <p>
+      <h4>DEVELOPERS</h4>
+      <ul>
+        <li>Srinivasan  </li>
+        <li>mohanavel</li>
+        <li>Bhuvanesh raj</li>
+        <li>nandhakumar</li>
+        <li>chatGPT</li>
+    </ul>
+    </p>
+  </footer>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+<script src="{{ url_for('static', filename='js/chartlite.js') }}"></script>
+</body>
+</html>
+<footer>
+  
+</footer>
+

@@ -1,0 +1,16 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="shine">Community Leaderboard</h2>
+<div class="card">
+  <table>
+    <thead><tr><th>Rank</th><th>User</th><th>Points</th></tr></thead>
+    <tbody>
+      {% for r in top %}
+        <tr><td>{{ loop.index }}</td><td>{{ r['username'] }}</td><td>{{ r['points'] }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p class="small">Earn points by completing challenges. Log in to join the leaderboard!</p>
+</div>
+{% endblock %}

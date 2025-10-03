@@ -1,0 +1,21 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="shine">Gamified Challenges</h2>
+<div class="grid cols-3">
+  {% for c in challenges %}
+  <div  id="tc" class="card">
+    <div class="small">+{{ c['points'] }} pts</div>
+    <h3  style="margin:6px 0; color: (--accent);">{{ c['title'] }}</h3>
+    <p class="small">{{ c['description'] }}</p>
+    {% if c['completed'] %}
+      <span class="badge">Completed ✔</span>
+    {% else %}
+      <form method="post" action="{{ url_for('complete_challenge', challenge_id=c['id']) }}">
+        <button class="btn">Mark Complete</button>
+      </form>
+    {% endif %}
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

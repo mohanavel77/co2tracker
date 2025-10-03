@@ -1,0 +1,15 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="shine">Dashboard</h2>
+<div class="grid cols-3">
+  <div class="card"><div class="small">Points</div><div style="font-size:36px">{{ total_points }}</div></div>
+  <div class="card"><div class="small">Challenges Done</div><div style="font-size:36px">{{ completed }}</div></div>
+  <div class="card"><div class="small">Recent Entries</div><div style="font-size:36px">{{ logs|length }}</div></div>
+</div>
+<div class="card" style="margin-top:16px">
+  <div class="small">Your CO₂ Trend</div>
+  <canvas id="fpChart" style="width:100%;height:260px"></canvas>
+</div>
+<script src="{{ url_for('static', filename='js/footprint.js') }}"></script>
+{% endblock %}
